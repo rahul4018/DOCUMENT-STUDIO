@@ -9,5 +9,28 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 REFERRER_POLICY = "same-origin"
 
+# Free PaaS (Render/Railway): prefer env; allow generated key only when DEMO_MODE=true.
 if not SECRET_KEY or SECRET_KEY.startswith("dev-only"):  # noqa: F405
-    raise RuntimeError("SECRET_KEY must be set to a strong value in production.")
+    if env.bool("DEMO_MODE", default=False):  # noqa: F405
+        import secrets
+
+        SECRET_KEY = secrets.token_urlsafe(48)  # noqa: F405
+    else:
+        raise RuntimeError("SECRET_KEY must be set to a strong value in production.")
+
+# Single-service free deploy: no separate Celery worker required.
+CELERY_TASK_ALWAYS_EAGER = env.bool("CELERY_TASK_ALWAYS_EAGER", default=True)  # noqa: F405
+
+SPA_ROOT = ROOT_DIR / "frontend" / "dist"  # noqa: F405
+
+# Behind Render/Cloudflare TLS terminators.
+SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=True)  # noqa: F405
+SESSION_COOKIE_SECURE = True  # noqa: F405
+CSRF_COOKIE_SECURE = True  # noqa: F405
+
+ALLOWED_HOSTS = list({*ALLOWED_HOSTS, ".onrender.com", ".trycloudflare.com"})  # noqa: F405
+TRUST_PUBLIC_DEMO_ORIGINS = True
+MIDDLEWARE = [  # noqa: F405
+    "apps.common.middleware.TrustPublicDemoOriginMiddleware",
+    *MIDDLEWARE,  # noqa: F405
+]
