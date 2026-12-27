@@ -1,33 +1,59 @@
 # DOCUMENT STUDIO
 
-Production-oriented PDF and document productivity platform (modular Django monolith + React SPA).
+Secure PDF & document productivity suite — merge, protect, unlock, OCR, Office convert, and more.
 
-## What works now (verified)
+![DOCUMENT STUDIO banner](docs/screenshots/00-banner.png)
+
+## Live demo (use it now)
+
+**Open the app:** [https://joining-guide-evaluation-casino.trycloudflare.com](https://joining-guide-evaluation-casino.trycloudflare.com)
+
+Anyone can visit that link, create an account, and try the tools.  
+> Note: this free Cloudflare tunnel stays online while the host machine is running. For always-on hosting, see [`docs/FREE_DEPLOY.md`](docs/FREE_DEPLOY.md) (Render free tier).
+
+**Repo:** [github.com/rahul4018/DOCUMENT-STUDIO](https://github.com/rahul4018/DOCUMENT-STUDIO)
+
+---
+
+## Screenshots
+
+### Home / tools
+
+![Home](docs/screenshots/01-home.png)
+
+### Login / register
+
+![Login](docs/screenshots/02-login.png)
+
+### Product preview
+
+![Product](docs/screenshots/03-product.png)
+
+### Tools catalog
+
+![Tools](docs/screenshots/04-tools.png)
+
+---
+
+## What works
 
 - Django 5.2 + DRF API (`/api/v1/`)
-- Argon2id password hashing
-- Session auth + CSRF cookie endpoint
-- File upload with signature/size/page checks (encrypted PDFs allowed for unlock)
-- Celery job pipeline (eager mode for local Windows without Redis)
-- Real PDF tools: organize/optimize/convert/extract/security set (see `docs/TOOLS_CATALOG.md`)
-- Job download with owner isolation
-- React + Vite + Tailwind UI (catalog search/filter, auth, toasts, dark mode)
-- Dashboard (files/jobs/API keys), PDF viewer, watermark/page numbers/e-sign
-- Backend tests: **14 passed**
-- Startup: `.\scripts\windows\run-all.ps1`
+- Argon2id auth, session + CSRF
+- PDF tools: organize / convert / OCR / Office / protect / unlock / redact / digital sign
+- PDF → Word / PowerPoint / Spreadsheet
+- React + Vite + Tailwind UI
+- Celery jobs (eager for free single-service deploy)
+- Backend tests + Playwright smoke
 
-## Quick start (Windows)
+## Quick start (local Windows)
 
 ```powershell
-# Optional Valkey/Redis
-docker compose up -d valkey
-
-# Backend
+.\scripts\windows\start-infra.ps1 -Full
 cd backend
 python -m venv .venv
 .\.venv\Scripts\activate
 pip install -r requirements.txt
-copy ..\.env.example ..\.env   # if needed
+copy ..\.env.example ..\.env
 python manage.py migrate
 python manage.py runserver 8000
 
@@ -37,23 +63,15 @@ npm install
 npm run dev
 ```
 
-- Frontend: http://localhost:5173  
-- API: http://127.0.0.1:8000/api/v1/health/  
-- Admin: http://127.0.0.1:8000/admin/
+- Frontend: http://127.0.0.1:5173  
+- API health: http://127.0.0.1:8000/api/v1/health/
 
-## Tests
+## Free public deploy
 
-```powershell
-cd E:\ilovemydocs
-.\backend\.venv\Scripts\python -m pytest tests/backend -q
-```
+See [`docs/FREE_DEPLOY.md`](docs/FREE_DEPLOY.md) — Render Blueprint (`render.yaml`) or Cloudflare tunnel.
+
+One-click Render: [Deploy to Render](https://render.com/deploy?repo=https://github.com/rahul4018/DOCUMENT-STUDIO)
 
 ## Docs
 
-See `docs/` — start with `BUILD_STATUS.md`, `ARCHITECTURE.md`, `KNOWN_LIMITATIONS.md`.
-
-## Stack notes
-
-- Local default DB: SQLite (`DATABASE_URL` empty). PostgreSQL 18 is installed on this machine; set `DATABASE_URL` when ready.
-- Redis/Valkey: Docker Compose service `valkey` (BSD-friendly Valkey image). Local `CELERY_TASK_ALWAYS_EAGER=true` by default so processing works without Redis.
-- Node on this host is **20.19.6** (not 24); project uses the installed runtime.
+`docs/BUILD_STATUS.md` · `docs/ARCHITECTURE.md` · `docs/TOOLS_CATALOG.md` · `docs/KNOWN_LIMITATIONS.md`
