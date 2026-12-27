@@ -1,0 +1,7 @@
+from django.apps import AppConfig
+
+
+class DeveloperApiConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.developer_api"
+    label = "developer_api"

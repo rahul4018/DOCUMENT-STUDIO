@@ -1,0 +1,38 @@
+services:
+  valkey:
+    image: valkey/valkey:8-alpine
+    container_name: document-studio-valkey
+    ports:
+      - "6379:6379"
+    volumes:
+      - valkey_data:/data
+    command: ["valkey-server", "--appendonly", "yes"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Optional: use when local PostgreSQL is not preferred
+  postgres:
+    image: postgres:18-alpine
+    container_name: document-studio-postgres
+    profiles: ["full"]
+    environment:
+      POSTGRES_DB: document_studio
+      POSTGRES_USER: document_studio
+      POSTGRES_PASSWORD: document_studio
+    ports:
+      - "5433:5432"
+    volumes:
+      # Postgres 18+ images expect the mount at /var/lib/postgresql (not .../data).
+      - postgres18_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U document_studio -d document_studio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  valkey_data:
+  postgres18_data:
