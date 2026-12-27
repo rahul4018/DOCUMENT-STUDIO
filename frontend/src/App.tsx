@@ -21,38 +21,38 @@ function Shell({ children }: { children: React.ReactNode }) {
       <header className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-line)] pb-4">
         <Link
           to="/"
-          className="flex items-center gap-2 no-underline text-[var(--color-ink)] dark:text-[#eef3ef]"
+          className="flex items-center gap-2 no-underline text-[var(--color-ink)]"
         >
-          <span className="h-3 w-3 rounded-sm bg-[linear-gradient(135deg,var(--color-teal),var(--color-mint))]" />
+          <span className="h-3 w-3 rounded-sm bg-[linear-gradient(135deg,var(--color-brand),var(--color-mint))]" />
           <span className="font-[family-name:var(--font-display)] text-lg font-bold tracking-wide">
             DOCUMENT STUDIO
           </span>
         </Link>
-        <nav className="flex flex-wrap items-center gap-3 text-sm text-[#4d635c] dark:text-[#c5d4cb]">
-          <Link to="/">Tools</Link>
-          {user && <Link to="/dashboard">Dashboard</Link>}
-          {user && <Link to="/ai">AI</Link>}
+        <nav className="flex flex-wrap items-center gap-3 text-sm font-medium text-[var(--color-muted)]">
+          <Link className="text-[var(--color-ink)] hover:text-[var(--color-accent)]" to="/">Tools</Link>
+          {user && <Link className="text-[var(--color-ink)] hover:text-[var(--color-accent)]" to="/dashboard">Dashboard</Link>}
+          {user && <Link className="text-[var(--color-ink)] hover:text-[var(--color-accent)]" to="/ai">AI</Link>}
           <button
             type="button"
             onClick={toggleTheme}
-            className="rounded-full border border-[var(--color-line)] px-3 py-1.5"
+            className="rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1.5 text-[var(--color-ink)]"
             aria-label="Toggle theme"
           >
             {theme === "light" ? "Dark" : "Light"}
           </button>
           {user ? (
             <>
-              <span>{user.email}</span>
+              <span className="text-[var(--color-muted)]">{user.email}</span>
               <button
                 type="button"
                 onClick={() => void logout()}
-                className="rounded-full bg-[var(--color-teal)] px-3 py-1.5 font-semibold text-[#f4faf6]"
+                className="rounded-full bg-[var(--color-brand)] px-3 py-1.5 font-semibold text-white"
               >
                 Log out
               </button>
             </>
           ) : (
-            <Link to="/login" className="font-semibold text-[var(--color-teal)]">
+            <Link to="/login" className="font-semibold text-[var(--color-accent)]">
               Sign in
             </Link>
           )}

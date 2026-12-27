@@ -1,12 +1,15 @@
-# Free-tier friendly Render Blueprint
-# Deploy: https://dashboard.render.com/blueprints
-# Or: https://render.com/deploy?repo=https://github.com/rahul4018/DOCUMENT-STUDIO
+# Always-on free deploy (PC can be OFF).
+# One-click: https://render.com/deploy?repo=https://github.com/rahul4018/DOCUMENT-STUDIO
+#
+# Single free Web Service + SQLite (no paid Postgres).
+# Free instances sleep after ~15m idle, then wake on the next visit.
 
 services:
   - type: web
     name: document-studio
     runtime: docker
     plan: free
+    region: oregon
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/v1/health/
     envVars:
@@ -21,8 +24,10 @@ services:
       - key: ALLOWED_HOSTS
         value: ".onrender.com,localhost,127.0.0.1"
       - key: CSRF_TRUSTED_ORIGINS
-        value: "https://*.onrender.com"
+        value: "https://document-studio.onrender.com"
       - key: CORS_ALLOWED_ORIGINS
+        value: "https://document-studio.onrender.com"
+      - key: FRONTEND_URL
         value: "https://document-studio.onrender.com"
       - key: SECURE_SSL_REDIRECT
         value: "true"
@@ -30,15 +35,7 @@ services:
         value: "true"
       - key: CSRF_COOKIE_SECURE
         value: "true"
+      - key: SQLITE_PATH
+        value: "/tmp/document_studio.sqlite3"
       - key: SECRET_KEY
         generateValue: true
-      - key: DATABASE_URL
-        fromDatabase:
-          name: document-studio-db
-          property: connectionString
-
-databases:
-  - name: document-studio-db
-    plan: free
-    databaseName: document_studio
-    user: document_studio

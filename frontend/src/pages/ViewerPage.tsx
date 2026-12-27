@@ -300,7 +300,7 @@ export function ViewerPage() {
 
   return (
     <section>
-      <Link to="/dashboard" className="text-[var(--color-teal)]">
+      <Link to="/dashboard" className="text-[var(--color-accent)]">
         ← Dashboard
       </Link>
       <h1 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold">PDF editor</h1>
@@ -316,7 +316,7 @@ export function ViewerPage() {
             onClick={() => setMode(m)}
             className={`rounded-full border px-3 py-1.5 capitalize ${
               mode === m
-                ? "border-[var(--color-teal)] bg-[var(--color-teal)] text-[#f4faf6]"
+                ? "border-[var(--color-brand)] bg-[var(--color-brand)] text-[#f4faf6]"
                 : "border-[var(--color-line)]"
             }`}
           >
@@ -331,7 +331,7 @@ export function ViewerPage() {
         </button>
         <button
           type="button"
-          className="rounded-full bg-[var(--color-teal)] px-3 py-1.5 font-semibold text-[#f4faf6] disabled:opacity-50"
+          className="rounded-full bg-[var(--color-brand)] px-3 py-1.5 font-semibold text-[#f4faf6] disabled:opacity-50"
           onClick={() => void saveAnnotated()}
           disabled={saving || !annotations.length}
         >

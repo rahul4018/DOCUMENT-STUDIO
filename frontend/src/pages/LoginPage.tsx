@@ -30,15 +30,15 @@ export function LoginPage() {
   }
 
   return (
-    <section className="mx-auto max-w-md rounded-xl border border-[var(--color-line)] bg-[#f7faf7] p-6 shadow-[0_18px_40px_rgba(16,34,31,0.08)]">
-      <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold">
+    <section className="ds-panel mx-auto max-w-md p-6 shadow-[0_18px_40px_rgba(16,34,31,0.08)]">
+      <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--color-ink)]">
         {mode === "login" ? "Sign in" : "Create account"}
       </h1>
       <form className="mt-4 grid gap-3" onSubmit={onSubmit}>
-        <label className="grid gap-1 text-sm font-semibold">
+        <label className="ds-label">
           Email
           <input
-            className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2 font-normal"
+            className="ds-input"
             type="email"
             required
             value={email}
@@ -46,19 +46,15 @@ export function LoginPage() {
           />
         </label>
         {mode === "register" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Username
-            <input
-              className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2 font-normal"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-            />
+            <input className="ds-input" value={username} onChange={(e) => setUsername(e.target.value)} />
           </label>
         )}
-        <label className="grid gap-1 text-sm font-semibold">
+        <label className="ds-label">
           Password
           <input
-            className="rounded-lg border border-[var(--color-line)] bg-white px-3 py-2 font-normal"
+            className="ds-input"
             type="password"
             required
             minLength={8}
@@ -66,18 +62,14 @@ export function LoginPage() {
             onChange={(e) => setPassword(e.target.value)}
           />
         </label>
-        {error && <p className="text-sm text-[var(--color-danger)]">{error}</p>}
-        <button
-          type="submit"
-          disabled={busy}
-          className="rounded-full bg-[var(--color-teal)] px-4 py-2 font-bold text-[#f4faf6] disabled:opacity-50"
-        >
+        {error && <p className="text-sm font-semibold text-[var(--color-danger)]">{error}</p>}
+        <button type="submit" disabled={busy} className="ds-btn">
           {busy ? "Please wait…" : mode === "login" ? "Sign in" : "Register"}
         </button>
       </form>
       <button
         type="button"
-        className="mt-4 text-sm text-[var(--color-teal)]"
+        className="mt-4 text-sm font-semibold text-[var(--color-accent)]"
         onClick={() => setMode(mode === "login" ? "register" : "login")}
       >
         {mode === "login" ? "Need an account? Register" : "Have an account? Sign in"}

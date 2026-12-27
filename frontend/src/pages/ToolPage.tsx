@@ -1,6 +1,7 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useMemo, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
+import { FileUploadField } from "../components/FileUploadField";
 import { api } from "../services/api";
 import { useToast } from "../stores/toast";
 
@@ -128,42 +129,40 @@ export function ToolPage() {
 
   return (
     <section>
-      <Link to="/" className="text-[var(--color-teal)]">
+      <Link to="/" className="font-semibold text-[var(--color-accent)]">
         ← All tools
       </Link>
-      <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold">
+      <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--color-ink)]">
         {tool?.name || "Loading…"}
       </h1>
-      <p className="mt-2 max-w-xl text-[#3f524c] dark:text-[#c5d4cb]">{tool?.description}</p>
+      <p className="mt-2 max-w-xl text-[var(--color-muted)]">{tool?.description}</p>
       {tool?.status === "blocked" && (
-        <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:bg-amber-950 dark:text-amber-100">
           This tool needs host engines (e.g. Tesseract). See scripts/windows/install-ocr-deps.ps1.
         </p>
       )}
 
       <form
-        className="mt-6 grid max-w-lg gap-3 rounded-xl border border-[var(--color-line)] bg-[#f7faf7] p-4 dark:bg-[#1a2c28]"
+        className="ds-panel mt-6 grid max-w-xl gap-4 p-5"
         onSubmit={(e: FormEvent) => {
           e.preventDefault();
           mutation.mutate();
         }}
       >
-        <label className="grid gap-1 text-sm font-semibold">
-          Files ({tool?.min_files}–{tool?.max_files})
-          <input
-            type="file"
-            accept={accept}
-            multiple={(tool?.max_files || 1) > 1}
-            required
-            onChange={(e) => setFiles(Array.from(e.target.files || []))}
-          />
-        </label>
+        <FileUploadField
+          label={`Files (${tool?.min_files ?? 1}–${tool?.max_files ?? 1})`}
+          accept={accept}
+          multiple={(tool?.max_files || 1) > 1}
+          required
+          files={files}
+          onChange={setFiles}
+        />
 
         {(RANGE_TOOLS.has(toolId) || toolId === "insert_pages_from_pdf") && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Page ranges {toolId === "insert_pages_from_pdf" ? "(donor, optional)" : ""}
             <input
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+              className="ds-input"
               value={ranges}
               onChange={(e) => setRanges(e.target.value)}
               placeholder="1-3,5"
@@ -173,25 +172,16 @@ export function ToolPage() {
         )}
 
         {toolId === "organize_pdf" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             New page order
-            <input
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
-              value={order}
-              onChange={(e) => setOrder(e.target.value)}
-              required
-            />
+            <input className="ds-input" value={order} onChange={(e) => setOrder(e.target.value)} required />
           </label>
         )}
 
         {toolId === "rotate_pdf" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Angle
-            <select
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
-              value={angle}
-              onChange={(e) => setAngle(Number(e.target.value))}
-            >
+            <select className="ds-input" value={angle} onChange={(e) => setAngle(Number(e.target.value))}>
               <option value={90}>90°</option>
               <option value={180}>180°</option>
               <option value={270}>270°</option>
@@ -200,10 +190,10 @@ export function ToolPage() {
         )}
 
         {(toolId === "insert_blank_pages" || toolId === "insert_pages_from_pdf") && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             After page (0 = before first)
             <input
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+              className="ds-input"
               type="number"
               min={0}
               value={afterPage}
@@ -214,10 +204,10 @@ export function ToolPage() {
         )}
 
         {toolId === "insert_blank_pages" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Blank page count
             <input
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+              className="ds-input"
               type="number"
               min={1}
               max={50}
@@ -229,21 +219,17 @@ export function ToolPage() {
 
         {toolId === "pdf_to_images" && (
           <>
-            <label className="grid gap-1 text-sm font-semibold">
+            <label className="ds-label">
               Format
-              <select
-                className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
-                value={format}
-                onChange={(e) => setFormat(e.target.value)}
-              >
+              <select className="ds-input" value={format} onChange={(e) => setFormat(e.target.value)}>
                 <option value="png">PNG</option>
                 <option value="jpeg">JPEG</option>
               </select>
             </label>
-            <label className="grid gap-1 text-sm font-semibold">
+            <label className="ds-label">
               DPI
               <input
-                className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+                className="ds-input"
                 type="number"
                 min={72}
                 max={300}
@@ -255,10 +241,10 @@ export function ToolPage() {
         )}
 
         {(toolId === "protect_pdf" || toolId === "unlock_pdf") && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             {toolId === "protect_pdf" ? "Opening password" : "Current password"}
             <input
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+              className="ds-input"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -269,10 +255,10 @@ export function ToolPage() {
         )}
 
         {toolId === "watermark_pdf" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Watermark text
             <input
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+              className="ds-input"
               value={watermarkText}
               onChange={(e) => setWatermarkText(e.target.value)}
               required
@@ -281,10 +267,10 @@ export function ToolPage() {
         )}
 
         {toolId === "page_numbers" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Start number
             <input
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+              className="ds-input"
               type="number"
               min={1}
               value={pageStart}
@@ -294,26 +280,26 @@ export function ToolPage() {
         )}
 
         {toolId === "electronic_sign" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Signature page
             <input
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+              className="ds-input"
               type="number"
               min={1}
               value={signPage}
               onChange={(e) => setSignPage(Number(e.target.value))}
             />
-            <span className="text-xs font-normal text-[#5c7169]">
+            <span className="text-xs font-normal text-[var(--color-muted)]">
               Visual signature only — not a certificate-backed digital signature.
             </span>
           </label>
         )}
 
         {toolId === "ocr_pdf" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             OCR language
             <input
-              className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+              className="ds-input"
               value={ocrLanguage}
               onChange={(e) => setOcrLanguage(e.target.value)}
               placeholder="eng"
@@ -322,10 +308,10 @@ export function ToolPage() {
         )}
 
         {toolId === "annotate_pdf" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Annotations JSON
             <textarea
-              className="min-h-28 rounded-lg border border-[var(--color-line)] px-3 py-2 font-mono text-xs font-normal"
+              className="ds-input min-h-28 font-mono text-xs"
               value={annotationsJson}
               onChange={(e) => setAnnotationsJson(e.target.value)}
               required
@@ -334,10 +320,10 @@ export function ToolPage() {
         )}
 
         {toolId === "redact_pdf" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Redaction regions JSON
             <textarea
-              className="min-h-28 rounded-lg border border-[var(--color-line)] px-3 py-2 font-mono text-xs font-normal"
+              className="ds-input min-h-28 font-mono text-xs"
               value={regionsJson}
               onChange={(e) => setRegionsJson(e.target.value)}
               required
@@ -346,10 +332,10 @@ export function ToolPage() {
         )}
 
         {toolId === "fill_pdf_form" && (
-          <label className="grid gap-1 text-sm font-semibold">
+          <label className="ds-label">
             Form fields JSON
             <textarea
-              className="min-h-24 rounded-lg border border-[var(--color-line)] px-3 py-2 font-mono text-xs font-normal"
+              className="ds-input min-h-24 font-mono text-xs"
               value={fieldsJson}
               onChange={(e) => setFieldsJson(e.target.value)}
               required
@@ -359,32 +345,24 @@ export function ToolPage() {
 
         {toolId === "digital_sign" && (
           <>
-            <label className="grid gap-1 text-sm font-semibold">
+            <label className="ds-label">
               Signer common name (self-signed if no .p12)
-              <input
-                className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
-                value={signCommonName}
-                onChange={(e) => setSignCommonName(e.target.value)}
-              />
+              <input className="ds-input" value={signCommonName} onChange={(e) => setSignCommonName(e.target.value)} />
             </label>
-            <label className="grid gap-1 text-sm font-semibold">
+            <label className="ds-label">
               Reason
-              <input
-                className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
-                value={signReason}
-                onChange={(e) => setSignReason(e.target.value)}
-              />
+              <input className="ds-input" value={signReason} onChange={(e) => setSignReason(e.target.value)} />
             </label>
-            <label className="grid gap-1 text-sm font-semibold">
+            <label className="ds-label">
               PKCS#12 password (if uploading .p12/.pfx)
               <input
-                className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+                className="ds-input"
                 type="password"
                 value={p12Password}
                 onChange={(e) => setP12Password(e.target.value)}
               />
             </label>
-            <p className="text-xs text-[#5c7169]">
+            <p className="text-xs text-[var(--color-muted)]">
               Certificate-backed CMS signature. Ephemeral self-signed certs are for local/dev only.
             </p>
           </>
@@ -392,48 +370,40 @@ export function ToolPage() {
 
         {toolId === "protect_pdf" && (
           <>
-            <label className="grid gap-1 text-sm font-semibold">
+            <label className="ds-label">
               Owner password (optional)
               <input
-                className="rounded-lg border border-[var(--color-line)] px-3 py-2 font-normal"
+                className="ds-input"
                 type="password"
                 value={ownerPassword}
                 onChange={(e) => setOwnerPassword(e.target.value)}
               />
             </label>
-            <label className="flex items-center gap-2 text-sm font-semibold">
-              <input type="checkbox" checked={allowPrint} onChange={(e) => setAllowPrint(e.target.checked)} />
+            <label className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)]">
+              <input className="ds-check h-4 w-4" type="checkbox" checked={allowPrint} onChange={(e) => setAllowPrint(e.target.checked)} />
               Allow printing
             </label>
-            <label className="flex items-center gap-2 text-sm font-semibold">
-              <input type="checkbox" checked={allowCopy} onChange={(e) => setAllowCopy(e.target.checked)} />
+            <label className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)]">
+              <input className="ds-check h-4 w-4" type="checkbox" checked={allowCopy} onChange={(e) => setAllowCopy(e.target.checked)} />
               Allow copying
             </label>
-            <label className="flex items-center gap-2 text-sm font-semibold">
-              <input type="checkbox" checked={allowModify} onChange={(e) => setAllowModify(e.target.checked)} />
+            <label className="flex items-center gap-2 text-sm font-semibold text-[var(--color-ink)]">
+              <input className="ds-check h-4 w-4" type="checkbox" checked={allowModify} onChange={(e) => setAllowModify(e.target.checked)} />
               Allow modifications
             </label>
           </>
         )}
 
-        <button
-          type="submit"
-          disabled={mutation.isPending || files.length === 0}
-          className="rounded-full bg-[var(--color-teal)] px-4 py-2 font-bold text-[#f4faf6] disabled:opacity-50"
-        >
+        <button type="submit" disabled={mutation.isPending || files.length === 0} className="ds-btn">
           {mutation.isPending ? "Processing…" : "Process"}
         </button>
       </form>
 
-      {error && <p className="mt-4 text-[var(--color-danger)]">{error}</p>}
+      {error && <p className="mt-4 font-semibold text-[var(--color-danger)]">{error}</p>}
       {jobId && !error && (
-        <div className="mt-4 border-l-4 border-[var(--color-mint)] bg-white/60 px-4 py-3 dark:bg-[#1a2c28]/60">
-          <p className="font-semibold">Job completed</p>
-          <a
-            className="mt-2 inline-flex rounded-full bg-[var(--color-teal)] px-4 py-2 font-bold text-[#f4faf6] no-underline"
-            href={api.downloadUrl(jobId)}
-            download
-          >
+        <div className="ds-panel mt-4 border-l-4 border-l-[var(--color-mint)] px-4 py-3">
+          <p className="font-semibold text-[var(--color-ink)]">Job completed</p>
+          <a className="ds-btn mt-3 inline-flex no-underline" href={api.downloadUrl(jobId)} download>
             Download result
           </a>
         </div>

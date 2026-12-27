@@ -6,9 +6,13 @@
   --color-ink: #10221f;
   --color-paper: #eef3ef;
   --color-teal: #0f3d3e;
+  --color-brand: #0f3d3e;
+  --color-accent: #0f3d3e;
   --color-mint: #7cb8a4;
   --color-line: #c5d4cb;
+  --color-muted: #4a5f58;
   --color-danger: #8b2e2e;
+  --color-card: #f7faf7;
 }
 
 @layer base {
@@ -27,11 +31,78 @@
   }
 
   html.dark {
-    color: #eef3ef;
+    /* High-contrast dark theme: light text, bright accents on deep cards */
+    --color-ink: #f3faf6;
+    --color-paper: #0c1a18;
+    --color-teal: #1f6b63;
+    --color-brand: #1f6b63;
+    --color-accent: #9fe0cb;
+    --color-mint: #7cb8a4;
+    --color-line: #3f5a52;
+    --color-muted: #c5d4cb;
+    --color-danger: #f0a8a8;
+    --color-card: #1c322e;
+    color: var(--color-ink);
     background:
-      radial-gradient(circle at 12% 10%, rgba(124, 184, 164, 0.12), transparent 42%),
+      radial-gradient(circle at 12% 10%, rgba(124, 184, 164, 0.16), transparent 42%),
       linear-gradient(160deg, #0c1a18 0%, #122421 45%, #0f1c1a 100%);
   }
+
+  a {
+    color: inherit;
+  }
+
+  .ds-panel {
+    border: 1px solid var(--color-line);
+    background: var(--color-card);
+    border-radius: 0.75rem;
+    color: var(--color-ink);
+  }
+
+  .ds-label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .ds-input {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: var(--color-card);
+    color: var(--color-ink);
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    font-weight: 400;
+  }
+
+  .ds-input::placeholder {
+    color: var(--color-muted);
+    opacity: 0.9;
+  }
+
+  .ds-input:focus {
+    outline: 2px solid color-mix(in srgb, var(--color-accent) 65%, transparent);
+    outline-offset: 1px;
+  }
+
+  .ds-btn {
+    border-radius: 9999px;
+    background: var(--color-brand);
+    color: #fff;
+    font-weight: 700;
+    padding: 0.6rem 1.1rem;
+  }
+
+  .ds-btn:disabled {
+    opacity: 0.5;
+  }
+
+  .ds-check {
+    accent-color: var(--color-brand);
+  }
+
 
   html.theme-wiping {
     transition: background-color 400ms ease, color 400ms ease;

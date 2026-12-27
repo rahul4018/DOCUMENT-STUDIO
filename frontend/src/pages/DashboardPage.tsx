@@ -31,35 +31,35 @@ export function DashboardPage() {
   return (
     <section className="grid gap-8">
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold">Dashboard</h1>
-        <p className="mt-1 text-[#4a5f58] dark:text-[#c5d4cb]">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--color-ink)]">Dashboard</h1>
+        <p className="mt-1 text-[var(--color-muted)]">
           Recent files, jobs, and developer API keys.{" "}
-          <Link to="/">Browse tools</Link>
+          <Link className="font-semibold text-[var(--color-accent)]" to="/">Browse tools</Link>
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border border-[var(--color-line)] bg-[#f7faf7] p-4 dark:bg-[#1a2c28]">
-          <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold">Files</h2>
-          {files.isLoading && <p className="mt-3 text-sm text-[#5c7169]">Loading…</p>}
+        <div className="ds-panel p-4">
+          <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--color-ink)]">Files</h2>
+          {files.isLoading && <p className="mt-3 text-sm text-[var(--color-muted)]">Loading…</p>}
           {!files.isLoading && (files.data?.results.length || 0) === 0 && (
-            <p className="mt-3 text-sm text-[#5c7169]">No files yet. Process a tool to create uploads.</p>
+            <p className="mt-3 text-sm text-[var(--color-muted)]">No files yet. Process a tool to create uploads.</p>
           )}
           <ul className="mt-3 divide-y divide-[var(--color-line)]">
             {files.data?.results.map((f) => (
-              <li key={f.id} className="flex items-center justify-between gap-2 py-2 text-sm">
+              <li key={f.id} className="flex items-center justify-between gap-2 py-2 text-sm text-[var(--color-ink)]">
                 <div>
                   <p className="font-semibold">{f.original_name}</p>
-                  <p className="text-xs text-[#5c7169]">
+                  <p className="text-xs text-[var(--color-muted)]">
                     {(f.size_bytes / 1024).toFixed(1)} KB
                     {f.page_count != null ? ` · ${f.page_count} pages` : ""}
                   </p>
                 </div>
                 <div className="flex gap-2">
-                  <a className="text-[var(--color-teal)]" href={api.fileDownloadUrl(f.id)}>
+                  <a className="text-[var(--color-accent)]" href={api.fileDownloadUrl(f.id)}>
                     Download
                   </a>
-                  <Link className="text-[var(--color-teal)]" to={`/viewer/${f.id}`}>
+                  <Link className="text-[var(--color-accent)]" to={`/viewer/${f.id}`}>
                     View
                   </Link>
                   <button
@@ -75,21 +75,21 @@ export function DashboardPage() {
           </ul>
         </div>
 
-        <div className="rounded-xl border border-[var(--color-line)] bg-[#f7faf7] p-4 dark:bg-[#1a2c28]">
-          <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold">Jobs</h2>
-          {jobs.isLoading && <p className="mt-3 text-sm text-[#5c7169]">Loading…</p>}
+        <div className="ds-panel p-4">
+          <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--color-ink)]">Jobs</h2>
+          {jobs.isLoading && <p className="mt-3 text-sm text-[var(--color-muted)]">Loading…</p>}
           {!jobs.isLoading && (jobs.data?.results.length || 0) === 0 && (
-            <p className="mt-3 text-sm text-[#5c7169]">No jobs yet.</p>
+            <p className="mt-3 text-sm text-[var(--color-muted)]">No jobs yet.</p>
           )}
           <ul className="mt-3 divide-y divide-[var(--color-line)]">
             {jobs.data?.results.map((j) => (
-              <li key={j.id} className="flex items-center justify-between gap-2 py-2 text-sm">
+              <li key={j.id} className="flex items-center justify-between gap-2 py-2 text-sm text-[var(--color-ink)]">
                 <div>
                   <p className="font-semibold">{j.tool_id}</p>
-                  <p className="text-xs text-[#5c7169]">{j.status}</p>
+                  <p className="text-xs text-[var(--color-muted)]">{j.status}</p>
                 </div>
                 {j.status === "succeeded" && (
-                  <a className="text-[var(--color-teal)]" href={api.downloadUrl(j.id)}>
+                  <a className="text-[var(--color-accent)]" href={api.downloadUrl(j.id)}>
                     Download
                   </a>
                 )}
@@ -99,23 +99,19 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <div className="rounded-xl border border-[var(--color-line)] bg-[#f7faf7] p-4 dark:bg-[#1a2c28]">
+      <div className="ds-panel p-4">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold">API keys</h2>
-          <button
-            type="button"
-            className="rounded-full bg-[var(--color-teal)] px-3 py-1.5 text-sm font-semibold text-white"
-            onClick={() => createKey.mutate()}
-          >
+          <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--color-ink)]">API keys</h2>
+          <button type="button" className="ds-btn text-sm" onClick={() => createKey.mutate()}>
             Create key
           </button>
         </div>
-        <p className="mt-1 text-xs text-[#5c7169]">
+        <p className="mt-1 text-xs text-[var(--color-muted)]">
           Use header <code>Authorization: Api-Key ds_…</code>. Keys are hashed at rest.
         </p>
         <ul className="mt-3 divide-y divide-[var(--color-line)]">
           {keys.data?.results.map((k) => (
-            <li key={k.id} className="flex justify-between py-2 text-sm">
+            <li key={k.id} className="flex justify-between py-2 text-sm text-[var(--color-ink)]">
               <span>
                 {k.name} · {k.prefix}…
               </span>

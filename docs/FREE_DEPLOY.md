@@ -1,22 +1,24 @@
-# Free public deploy
+# Free public deploy (works when your PC is OFF)
 
-## Option A — Render (always-on free tier, sleeps when idle)
+The Cloudflare tunnel only works while your computer is online.  
+For **24/7 public access**, deploy to **Render** (free web service).
 
-1. Open: https://render.com/deploy?repo=https://github.com/rahul4018/DOCUMENT-STUDIO  
-2. Sign in with GitHub, create the Blueprint (`render.yaml`).  
-3. Wait for the first Docker build (LibreOffice image is large; 10–20+ minutes).  
-4. Public URL: `https://document-studio.onrender.com` (or the name Render assigns).
+## Deploy once (recommended)
 
-Uses SQLite-free Postgres (Render free DB), eager Celery (no worker), SPA served by Django.
+1. Open this link (sign in with GitHub if asked):  
+   **https://render.com/deploy?repo=https://github.com/rahul4018/DOCUMENT-STUDIO**
+2. Click **Apply** / create the Blueprint.
+3. Wait for the first Docker build (LibreOffice image — often **15–25 minutes**).
+4. Your public site will be:  
+   **https://document-studio.onrender.com**  
+   (exact name is shown in the Render dashboard if it differs)
 
-## Option B — Cloudflare quick tunnel (this machine)
+### What you get
 
-While your PC is on:
+- App runs in Render’s cloud — **your host machine can be offline**
+- Free plan may **sleep after ~15 minutes idle**; first visit after sleep takes ~30–60s to wake
+- SQLite on a 1 GB disk (demo data); for production Postgres later, set `DATABASE_URL`
 
-```powershell
-.\scripts\windows\start-infra.ps1 -Full
-# API with TRUST_CLOUDFLARE_TUNNEL=true serving frontend/dist
-# then: cloudflared tunnel --url http://127.0.0.1:8000
-```
+## Temporary demo (PC must stay ON)
 
-Anyone can open the printed `https://*.trycloudflare.com` URL.
+Cloudflare quick tunnel → `https://*.trycloudflare.com` (local only).

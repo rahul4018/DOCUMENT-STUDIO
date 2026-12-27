@@ -4,14 +4,21 @@ Secure PDF & document productivity suite — merge, protect, unlock, OCR, Office
 
 ![DOCUMENT STUDIO banner](docs/screenshots/00-banner.png)
 
-## Live demo (use it now)
+## Live site (works when your PC is OFF)
 
-**Open the app:** [https://joining-guide-evaluation-casino.trycloudflare.com](https://joining-guide-evaluation-casino.trycloudflare.com)
+Deploy once to free Render cloud hosting:
 
-Anyone can visit that link, create an account, and try the tools.  
-> Note: this free Cloudflare tunnel stays online while the host machine is running. For always-on hosting, see [`docs/FREE_DEPLOY.md`](docs/FREE_DEPLOY.md) (Render free tier).
+**[Deploy to Render — free](https://render.com/deploy?repo=https://github.com/rahul4018/DOCUMENT-STUDIO)**
 
-**Repo:** [github.com/rahul4018/DOCUMENT-STUDIO](https://github.com/rahul4018/DOCUMENT-STUDIO)
+After deploy finishes, the public URL is:
+
+**https://document-studio.onrender.com**
+
+(Confirm the exact URL in your Render dashboard.)
+
+> Cloudflare tunnel demos only work while your computer is on. Render runs in the cloud — your host can be offline. Free tier may sleep after idle and wake on the next visit (~30–60s).
+
+**Repo:** [github.com/rahul4018/DOCUMENT-STUDIO](https://github.com/rahul4018/DOCUMENT-STUDIO) · details in [`docs/FREE_DEPLOY.md`](docs/FREE_DEPLOY.md)
 
 ---
 
