@@ -14,6 +14,8 @@ backend/.venv/
 **/*.egg-info/
 backend/staticfiles/
 backend/media/
+backend/db.sqlite3
+*.sqlite3
 
 # Node
 frontend/node_modules/
