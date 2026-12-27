@@ -1,84 +1,49 @@
-# DOCUMENT STUDIO
+# Document Studio
 
-Secure PDF & document productivity suite — merge, protect, unlock, OCR, Office convert, and more.
+A web app for organizing, converting, and protecting PDFs and Office documents. Merge PDFs, make scanned pages searchable with OCR, and convert PDFs to Word, PowerPoint, or Excel.
 
-![DOCUMENT STUDIO banner](docs/screenshots/00-banner.png)
+![Document Studio workspace](docs/screenshots/01-home.png)
 
-## Live site (works when your PC is OFF)
+## Features
 
-Deploy once to free Render cloud hosting:
+- Organize and merge PDFs.
+- Run OCR on scanned documents.
+- Convert documents between PDF and Office formats.
+- Password-protect PDFs or unlock them with the existing password.
+- Redact sensitive content and digitally sign PDFs.
 
-**[Deploy to Render — free](https://render.com/deploy?repo=https://github.com/rahul4018/DOCUMENT-STUDIO)**
+## Try it online
 
-After deploy finishes, the public URL is:
+[Open Document Studio](https://document-studio.onrender.com)
 
-**https://document-studio.onrender.com**
+The hosted demo may take a moment to start after being idle. To host your own instance, see the [Render deployment guide](docs/FREE_DEPLOY.md).
 
-(Confirm the exact URL in your Render dashboard.)
+## Run locally on Windows
 
-> Cloudflare tunnel demos only work while your computer is on. Render runs in the cloud — your host can be offline. Free tier may sleep after idle and wake on the next visit (~30–60s).
-
-**Repo:** [github.com/rahul4018/DOCUMENT-STUDIO](https://github.com/rahul4018/DOCUMENT-STUDIO) · details in [`docs/FREE_DEPLOY.md`](docs/FREE_DEPLOY.md)
-
----
-
-## Screenshots
-
-### Home / tools
-
-![Home](docs/screenshots/01-home.png)
-
-### Login / register
-
-![Login](docs/screenshots/02-login.png)
-
-### Product preview
-
-![Product](docs/screenshots/03-product.png)
-
-### Tools catalog
-
-![Tools](docs/screenshots/04-tools.png)
-
----
-
-## What works
-
-- Django 5.2 + DRF API (`/api/v1/`)
-- Argon2id auth, session + CSRF
-- PDF tools: organize / convert / OCR / Office / protect / unlock / redact / digital sign
-- PDF → Word / PowerPoint / Spreadsheet
-- React + Vite + Tailwind UI
-- Celery jobs (eager for free single-service deploy)
-- Backend tests + Playwright smoke
-
-## Quick start (local Windows)
+From the repository root, start the backend:
 
 ```powershell
 .\scripts\windows\start-infra.ps1 -Full
-cd backend
+Copy-Item .env.example .env
+Set-Location backend
 python -m venv .venv
-.\.venv\Scripts\activate
-pip install -r requirements.txt
-copy ..\.env.example ..\.env
-python manage.py migrate
-python manage.py runserver 8000
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver 8000
+```
 
-# Frontend (new terminal)
-cd frontend
+In a second terminal, from the repository root, start the frontend:
+
+```powershell
+Set-Location frontend
 npm install
 npm run dev
 ```
 
-- Frontend: http://127.0.0.1:5173  
-- API health: http://127.0.0.1:8000/api/v1/health/
+Open the [local app](http://127.0.0.1:5173) or check the [API health endpoint](http://127.0.0.1:8000/api/v1/health/).
 
-## Free public deploy
+## Technical overview
 
-See [`docs/FREE_DEPLOY.md`](docs/FREE_DEPLOY.md) — Render Blueprint (`render.yaml`) or Cloudflare tunnel.
+The backend uses Django and Django REST Framework. The frontend uses React, Vite, and Tailwind CSS. Document processing uses Celery, with eager mode for single-service deployment. The repository includes backend tests and Playwright smoke tests.
 
-One-click Render: [Deploy to Render](https://render.com/deploy?repo=https://github.com/rahul4018/DOCUMENT-STUDIO)
-
-## Docs
-
-`docs/BUILD_STATUS.md` · `docs/ARCHITECTURE.md` · `docs/TOOLS_CATALOG.md` · `docs/KNOWN_LIMITATIONS.md`
+[Architecture](docs/ARCHITECTURE.md) · [Tools catalog](docs/TOOLS_CATALOG.md) · [Known limitations](docs/KNOWN_LIMITATIONS.md)
